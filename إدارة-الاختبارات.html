@@ -260,7 +260,6 @@ select.pick{width:30px;padding:3px 2px;margin-inline-start:4px;border-color:#cdd
 .kcols{display:flex;gap:3mm;justify-content:center}
 .kcol{flex:1;min-width:0;max-width:48mm;display:flex;flex-direction:column;text-align:center;border:.4mm solid var(--ink);border-radius:2mm;overflow:hidden}
 .kcol b{display:flex;align-items:center;justify-content:center;height:15mm;overflow:hidden;padding:0 .8mm;background:#dfe7f3;color:var(--ink);font-size:12.5pt;line-height:1.1}
-.kcol.t1 b{background:#e2f1e6}.kcol.t2 b{background:#fbeed9}.kcol.t3 b{background:#ece6f5}
 .kcol i{font-style:normal;font-size:11pt;border-top:.3mm solid var(--line);border-bottom:.3mm solid var(--line)}
 .kcol span{font-size:21pt;font-weight:700;padding:.8mm 0}
 .ktot{width:96mm;margin:2.4mm auto 0;border-color:var(--ink)}
@@ -311,6 +310,11 @@ select.pick{width:30px;padding:3px 2px;margin-inline-start:4px;border-color:#cdd
 .lb .lseat{display:flex;align-items:center;justify-content:center;gap:3mm;background:var(--ink);color:#fff;border-radius:1.8mm;height:9.5mm;font-size:11pt;font-weight:700}
 .lb .lseat b{font-size:19pt;font-weight:800;line-height:1}
 .s63 .lb .lseat{height:8.5mm}
+.lb[class*=" g"] .lseat{background:var(--ghd);color:var(--gink);border:.4mm solid var(--gln)}
+/* إطار بلون الصف حول الملصق كله، داخل حدود القص بمسافة حتى لا يضيع مع انحراف الطابعة */
+.lb[class*=" g"]{position:relative}
+.lb[class*=" g"]::after{content:"";position:absolute;inset:1.6mm;border:.6mm solid var(--gln);border-radius:2.4mm;pointer-events:none}
+.s63 .lb[class*=" g"]::after{inset:.8mm}
 .lb .li{display:flex;justify-content:space-between;gap:2mm;font-size:10.5pt;font-weight:700;white-space:nowrap}
 .rp .ex{width:19mm}
 .rpFoot{display:flex;gap:2mm;margin-top:2mm;font-size:12.5pt;font-weight:700;break-inside:avoid}
@@ -348,6 +352,19 @@ select.pick{width:30px;padding:3px 2px;margin-inline-start:4px;border-color:#cdd
 .sl .chk3{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;height:16mm}
 .sl .chk3 div{display:flex;align-items:center;justify-content:center;gap:5mm;border:.6mm solid;border-radius:3.5mm;font-size:25pt;font-weight:800}
 .sl .chk3 i{width:8mm;height:8mm;background:#fff;border:.6mm solid currentColor;border-radius:1.2mm}
+/* لون خفيف ثابت لكل صف في الملصقات (الأبواب والأظرف والطلاب) والكروكي: أول سماوي، ثانٍ بنفسجي، ثالث أخضر تفاحي، غير محدد خوخي */
+.g1{--gbg:#f3faff;--ghd:#d6edfc;--gln:#8cc2e8;--gink:#0f4c75}
+.g2{--gbg:#f9f7fe;--ghd:#e9e1fa;--gln:#b7a5e3;--gink:#46307f}
+.g3{--gbg:#f9fdf0;--ghd:#e2f4bc;--gln:#aad062;--gink:#3d5c0a}
+.g4{--gbg:#fffaf5;--ghd:#fdeadb;--gln:#e8b88f;--gink:#80451a}
+.kcol[class*=" g"]{border-color:var(--gln);background:var(--gbg)}
+.kcol[class*=" g"] b{background:var(--ghd);color:var(--gink)}
+.kcol[class*=" g"] i{border-color:var(--gln);color:var(--gink)}
+.sl .card2[class*=" g"]{border-color:var(--gln);background:var(--gbg)}
+.sl .card2[class*=" g"]>b{background:var(--ghd);color:var(--gink);border-bottom:.6mm solid var(--gln)}
+.rp.sl.env[class*=" g"]{border-color:var(--gln)}
+.sl.env[class*=" g"] .ttl{background:var(--ghd);color:var(--gink);border:.6mm solid var(--gln)}
+.sl.env[class*=" g"] .hd{border-bottom-color:var(--gln)}
 .rpEnv{border:1px dashed var(--line);border-radius:8px;padding:10px;margin-bottom:10px}
 .rpEnv table{width:100%}
 .rpEnv input,.rpEnv select{width:100%}
@@ -8456,12 +8473,14 @@ function renderExams(all){
 }
 function slide(kind,body,num){return `<div class="rp sl ${kind}">${repTop('hd',num)}${body}</div>`;}
 const pair=(h,v,extra)=>`<div class="pair"><b>${esc(h)}</b><span>${esc(v)}${extra?`<small>${esc(extra)}</small>`:''}</span></div>`;
-const card2=(h,v)=>`<div class="card2"><b>${esc(h)}</b><span>${esc(v)}</span></div>`;
+/* صنف لون الصف حسب ترتيبه (أول/ثانٍ/ثالث)، وما سواه خوخي */
+const gTone=g=>{const n=g===NOGRADE?99:gradeRank(g)%100;return 'g'+(n<99?(n-1)%3+1:4);};
+const card2=(h,v,tone)=>`<div class="card2${tone?' '+tone:''}"><b>${esc(h)}</b><span>${esc(v)}</span></div>`;
 function doorHtml(r,cms){
   /* التعليم الإلكتروني (ومنه من لا صف لهم) لا يظهر على الأبواب ولا يدخل في المجموع */
   const grades=[...new Set(r.cm.flatMap(c=>c.studs.map(x=>x.grade)))].filter(k=>k!==NOGRADE).sort(gCmp);
   return cms.map(g=>{const c=r.cm.find(c=>c.no===g[0].cm),in_=c.studs.filter(x=>x.grade!==NOGRADE&&x.type!=='e');
-    return slide('door',`<div class="ttl">لجنة اختبار رقم<b>${arNum(c.no)}</b></div><div class="band">${pair('مقر اللجنة',arNum(c.roomName||'بلا مقر'),c.floor)}</div><div class="cards" style="grid-template-columns:repeat(${grades.length},1fr)">${grades.map(k=>card2(k,arNum(in_.filter(x=>x.grade===k).length))).join('')}</div><div class="total"><b>مجموع الطلاب في اللجنة</b><span>${arNum(in_.length)}</span></div>`,arNum);}).join('');
+    return slide('door',`<div class="ttl">لجنة اختبار رقم<b>${arNum(c.no)}</b></div><div class="band">${pair('مقر اللجنة',arNum(c.roomName||'بلا مقر'),c.floor)}</div><div class="cards" style="grid-template-columns:repeat(${grades.length},1fr)">${grades.map(k=>card2(k,arNum(in_.filter(x=>x.grade===k).length),gTone(k))).join('')}</div><div class="total"><b>مجموع الطلاب في اللجنة</b><span>${arNum(in_.length)}</span></div>`,arNum);}).join('');
 }
 /* ثلاثة أظرف للتعليم الإلكتروني: العدد المكتوب يدوياً، وإلا المعروف من البيانات، وإلا خانة فارغة */
 const ESEC=['الأول الثانوي','الثاني الثانوي','الثالث الثانوي'];
@@ -8472,17 +8491,17 @@ function envHtml(l){
   const exams=examList().length?examList():[{g:'all',s:'',day:'',date:''}],out=[],all=repData().all;
   const L=l.filter(x=>x.grade!==NOGRADE&&x.type!=='e'),byCm=REP.envBy==='cm'||REP.cm!=='all';
   const grades=[...new Set(L.map(x=>x.grade))].sort(gCmp);
-  const page=(e,label,count,where)=>slide('env',`<div class="ttl">ظرف أوراق إجابة الطلاب</div><div class="band">${pair('المادة',e.s)}${where?pair('اللجنة',where.cm,where.room):''}</div><div class="cards" style="grid-template-columns:1.25fr 1fr 1fr">${card2(label,count)}${card2('الحاضرون','')}${card2('الغائبون','')}</div><div class="band env2">${pair('اليوم',e.day)}${pair('التاريخ',e.date?enNum(e.date)+' هـ':' '.repeat(8)+'/'+' '.repeat(8)+'/'+' '.repeat(8)+examYear()+' هـ')}</div><div class="chk3"><div style="background:#fdf6d8;color:#8a6d00"><i></i>نُسخت</div><div style="background:#e3f4e8;color:#17703a"><i></i>صُححت</div><div style="background:#fbe7e7;color:#a62323"><i></i>رُوجعت</div></div>`);
+  const page=(e,label,count,where,tone)=>slide('env '+tone,`<div class="ttl">ظرف أوراق إجابة الطلاب</div><div class="band">${pair('المادة',e.s)}${where?pair('اللجنة',where.cm,where.room):''}</div><div class="cards" style="grid-template-columns:1.25fr 1fr 1fr">${card2(label,count,tone)}${card2('الحاضرون','')}${card2('الغائبون','')}</div><div class="band env2">${pair('اليوم',e.day)}${pair('التاريخ',e.date?enNum(e.date)+' هـ':' '.repeat(8)+'/'+' '.repeat(8)+'/'+' '.repeat(8)+examYear()+' هـ')}</div><div class="chk3"><div style="background:#fdf6d8;color:#8a6d00"><i></i>نُسخت</div><div style="background:#e3f4e8;color:#17703a"><i></i>صُححت</div><div style="background:#fbe7e7;color:#a62323"><i></i>رُوجعت</div></div>`);
   for(const e of exams){
     for(const g of grades){
       if(e.g!=='all'&&e.g!==g)continue;
       const G=L.filter(x=>x.grade===g),parts=byCm?repGroups(G,x=>x.cm).sort((p,q)=>p[0].cm-q[0].cm):[G];
-      for(const p of parts)out.push(page(e,'عدد طلاب '+g,p.length,byCm?p[0]:null));
+      for(const p of parts)out.push(page(e,'عدد طلاب '+g,p.length,byCm?p[0]:null,gTone(g)));
     }
     /* أظرف الإلكتروني على مستوى الصف كله، فلا تُطبع عند اختيار لجنة أو فصل */
     if(REP.cm==='all'&&REP.cls==='all')ESEC.forEach((g,i)=>{
       const fits=k=>k==='all'||k===NOGRADE||gradeRank(k)===301+i;
-      if(fits(e.g)&&fits(REP.grade))out.push(page(e,g+' (إلكتروني)',eCount(all,i),null));
+      if(fits(e.g)&&fits(REP.grade))out.push(page(e,g+' (إلكتروني)',eCount(all,i),null,gTone(g)));
     });
   }
   return out.join('');
@@ -8547,7 +8566,7 @@ function kroCols(groups,N,rev){
     if(b<0)b=prev;order.push(b);rem[b]--;prev=b;
   }
   const used=G.map(()=>0);
-  return order.map(i=>{const g=G[i],j=used[i]++,base=Math.floor(g.n/k[i]),extra=g.n%k[i];return {label:g.label,tone:groups.indexOf(g)%4,n:base+(j>=k[i]-extra?1:0)};});
+  return order.map(i=>{const g=G[i],j=used[i]++,base=Math.floor(g.n/k[i]),extra=g.n%k[i];return {label:g.label,tone:gTone(g.g),n:base+(j>=k[i]-extra?1:0)};});
 }
 /* ترويسة صغيرة تتكرر في كل قصاصة */
 function kroTop(){const a=ansCfg();return `<div class="ksh"><span>${esc(repSchool())}</span><b>كروكي توزيع الطلاب داخل اللجنة</b><span>${esc([a.fterm?'الفصل '+a.fterm:'',a.fline,enNum(a.year)+' هـ'].filter(Boolean).join(' · '))}</span></div>`;}
@@ -8558,7 +8577,7 @@ function kroHtml(r,all){
       ${kroTop()}
       <div class="khd"><div><b>رقم اللجنة</b><span>${c.no}</span></div><div><b>مقرها</b><span>${esc(c.roomName||'بلا مقر')}</span></div></div>
       <div class="kdoor">الباب</div>
-      <div class="kcols">${cols.map(x=>`<div class="kcol t${x.tone}"><b>${esc(x.label)}</b><i>العدد</i><span>${x.n}</span></div>`).join('')}</div>
+      <div class="kcols">${cols.map(x=>`<div class="kcol ${x.tone}"><b>${esc(x.label)}</b><i>العدد</i><span>${x.n}</span></div>`).join('')}</div>
       <div class="ktot"><b>عدد الطلاب في اللجنة</b><span>${c.studs.length}</span></div></div>`;};
   /* الورقة ثلاثة أجزاء متساوية تُقص، والمجموع الكلي قصاصة مستقلة */
   const slips=cms.map(block);
@@ -8584,10 +8603,10 @@ function repHtml(){
   const title=REPORTS.find(x=>x[0]===REP.type)[1];
   if(REP.type==='env')return envHtml(l);
   if(REP.type==='lbl'){
-    /* 21 ملصقاً في الورقة، متتالية حسب اللجنة فلا تضيع ملصقات بين اللجان */
-    const L=repGroups(l,x=>x.cm).sort(byCm).flatMap(repSort),sheets=[];
-    const label=x=>`<div class="lb"><div class="ls">${esc(repSchool())}</div><div class="ln1">${esc(x.name||'—')}</div><div class="lseat">رقم الجلوس<b>${esc(x.seat)}</b></div><div class="li"><span>اللجنة : ${esc(x.cm)}</span><span>المقر : ${esc(x.room)}</span></div><div class="li"><span>${esc(gName(x.grade))}</span><span>الفصل : ${esc(x.cls)}</span></div></div>`;
-    for(let i=0;i<L.length;i+=21)sheets.push(`<div class="rp lbl${REP.size==='63'?' s63':''}">${L.slice(i,i+21).map(label).join('')}</div>`);
+    /* 21 ملصقاً في الورقة، وكل لجنة تبدأ بورقة مستقلة لأن لها أوراقها الخاصة */
+    const sheets=[];
+    const label=x=>`<div class="lb ${gTone(x.grade)}"><div class="ls">${esc(repSchool())}</div><div class="ln1">${esc(x.name||'—')}</div><div class="lseat">رقم الجلوس<b>${esc(x.seat)}</b></div><div class="li"><span>اللجنة : ${esc(x.cm)}</span><span>المقر : ${esc(x.room)}</span></div><div class="li"><span>${esc(gName(x.grade))}</span><span>الفصل : ${esc(x.cls)}</span></div></div>`;
+    for(const g of repGroups(l,x=>x.cm).sort(byCm)){const L=repSort(g);for(let i=0;i<L.length;i+=21)sheets.push(`<div class="rp lbl${REP.size==='63'?' s63':''}">${L.slice(i,i+21).map(label).join('')}</div>`);}
     return sheets.join('');
   }
   const cms=repGroups(l,x=>x.cm).sort(byCm),grades=[...new Set(l.map(x=>x.grade))].sort(gCmp),n=(a,g)=>a.filter(x=>x.grade===g).length;
