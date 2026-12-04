@@ -301,21 +301,22 @@ select.pick{width:30px;padding:3px 2px;margin-inline-start:4px;border-color:#cdd
 .rp tfoot.sp{display:none}
 .rp tr.ft td,.rp tbody tr.ft:nth-child(even) td{border:none;background:none;padding:0;width:auto;line-height:normal}
 .rp .sg{width:26mm}
+/* خط اسم الطالب في الملصقات: من ملف font-local.css المحلي، أو من الخط المثبت على الجهاز */
+@font-face{font-family:'eKalemLocal';src:local('e-Kalem Duz'),local('eKalemDuz-Regular')}
 .rp.lbl{width:210mm;max-width:none;height:296mm;padding:0;overflow:hidden;display:grid;grid-template-columns:repeat(3,70mm);grid-auto-rows:42.2mm;align-content:start}
 .rp.lbl.s63{grid-template-columns:repeat(3,63.5mm);grid-auto-rows:38.1mm;column-gap:2.5mm;justify-content:center;padding-top:15mm}
-.lb{display:flex;flex-direction:column;justify-content:center;gap:.8mm;padding:3.5mm 4.5mm;overflow:hidden;text-align:center;line-height:1.1;outline:.2mm dashed #b7c0d1;outline-offset:-.5mm}
-.s63 .lb{padding:2mm 3mm;gap:.5mm}
-.lb .ls{font-size:9.5pt;font-weight:700;color:var(--ink);border-bottom:.35mm solid var(--ink);padding-bottom:.6mm;white-space:nowrap}
-.lb .ln1{font-size:13.5pt;font-weight:800;max-height:2.2em;overflow:hidden}
+.lb{display:flex;flex-direction:column;justify-content:center;gap:.8mm;padding:2.2mm 4.5mm;overflow:hidden;text-align:center;line-height:1.1;outline:.2mm dashed #b7c0d1;outline-offset:-.5mm}
+.s63 .lb{padding:1.5mm 3mm;gap:.5mm}
+.lb .ln1{font-family:'eKalemDuz','eKalemLocal','Sakkal Majalla',serif;font-size:15pt;font-weight:400;line-height:1.45;padding-bottom:1.4mm}
+.s63 .lb .ln1{font-size:12.5pt;line-height:1.4;padding-bottom:1mm}
 .lb .lseat{display:flex;align-items:center;justify-content:center;gap:3mm;background:var(--ink);color:#fff;border-radius:1.8mm;height:9.5mm;font-size:11pt;font-weight:700}
 .lb .lseat b{font-size:19pt;font-weight:800;line-height:1}
 .s63 .lb .lseat{height:8.5mm}
 .lb[class*=" g"] .lseat{background:var(--ghd);color:var(--gink);border:.4mm solid var(--gln)}
-/* إطار بلون الصف حول الملصق كله، داخل حدود القص بمسافة حتى لا يضيع مع انحراف الطابعة */
-.lb[class*=" g"]{position:relative}
-.lb[class*=" g"]::after{content:"";position:absolute;inset:1.6mm;border:.6mm solid var(--gln);border-radius:2.4mm;pointer-events:none}
-.s63 .lb[class*=" g"]::after{inset:.8mm}
-.lb .li{display:flex;justify-content:space-between;gap:2mm;font-size:10.5pt;font-weight:700;white-space:nowrap}
+/* اللجنة والمقر والصف والفصل في جدول بلا تعبئة، وخطوطه بلون الصف */
+.lb .lt{flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3mm;background:var(--gln);border:.4mm solid var(--gln);border-radius:1.8mm;overflow:hidden;font-size:10pt;font-weight:700;white-space:nowrap}
+.lb .lt span{background:#fff;color:#111;line-height:4.6mm;overflow:hidden;padding:0 .8mm}
+.s63 .lb .lt{font-size:9pt}.s63 .lb .lt span{line-height:4.1mm}
 .rp .ex{width:19mm}
 .rpFoot{display:flex;gap:2mm;margin-top:2mm;font-size:12.5pt;font-weight:700;break-inside:avoid}
 .rpFoot span{border:.3mm solid var(--line);border-radius:2mm;padding:0 3mm;line-height:8mm;white-space:nowrap;color:var(--ink)}
@@ -617,6 +618,7 @@ details.fold[open]>summary{border-bottom:1px solid var(--line);margin-bottom:10p
 }
 @media screen and (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
 </style>
+<link rel="stylesheet" href="font-local.css">
 </head>
 <body>
 <header>
@@ -8455,6 +8457,8 @@ function exportCsv(){
 
 /* ===================== تقارير اللجان ===================== */
 const REPORTS=[['cls','كشف مناداة: توزيع الطلاب على اللجان حسب الفصل'],['cm','مناداة حسب اللجنة: كشف توزيع الطلاب على اللجان حسب اللجنة'],['grade','مناداة حسب الصف: كشف توزيع الطلاب على اللجان حسب الصف'],['rcm','كشف استلام ورقة الإجابة باللجنة (جميع الصفوف)'],['rgr','مناداة حسب الصف + كشف استلام ورقة الإجابة (بالصف)'],['sum','ملخص توزيع لجان الاختبار'],['kro','كروكي توزيع الطلاب داخل اللجان (A4)'],['ban','ملصقات الأبواب (A4 أفقي)'],['env','ملصقات الأظرف (أعداد أوراق الطلاب) — A5 أفقي'],['lbl','ملصقات الطلاب (3 × 7)']];
+/* يُحمَّل الخط مسبقاً حتى لا تُطبع الأسماء بخط بديل في أول مرة */
+if(document.fonts)document.fonts.load("15pt eKalemDuz",'اسم');
 let REP={type:'cls',grade:'all',cls:'all',cm:'all',order:'seat',size:'70',envBy:'grade'};
 function repSet(k,v){REP[k]=v;if(k==='grade')REP.cls='all';renderRep();}
 const DAYS=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس'];
@@ -8605,7 +8609,7 @@ function repHtml(){
   if(REP.type==='lbl'){
     /* 21 ملصقاً في الورقة، وكل لجنة تبدأ بورقة مستقلة لأن لها أوراقها الخاصة */
     const sheets=[];
-    const label=x=>`<div class="lb ${gTone(x.grade)}"><div class="ls">${esc(repSchool())}</div><div class="ln1">${esc(x.name||'—')}</div><div class="lseat">رقم الجلوس<b>${esc(x.seat)}</b></div><div class="li"><span>اللجنة : ${esc(x.cm)}</span><span>المقر : ${esc(x.room)}</span></div><div class="li"><span>${esc(gName(x.grade))}</span><span>الفصل : ${esc(x.cls)}</span></div></div>`;
+    const label=x=>`<div class="lb ${gTone(x.grade)}"><div class="ln1">${esc(x.name||'—')}</div><div class="lseat">رقم الجلوس<b>${esc(x.seat)}</b></div><div class="lt"><span>اللجنة : ${esc(x.cm)}</span><span>المقر : ${esc(x.room)}</span><span>${esc(gName(x.grade))}</span><span>الفصل : ${esc(x.cls)}</span></div></div>`;
     for(const g of repGroups(l,x=>x.cm).sort(byCm)){const L=repSort(g);for(let i=0;i<L.length;i+=21)sheets.push(`<div class="rp lbl${REP.size==='63'?' s63':''}">${L.slice(i,i+21).map(label).join('')}</div>`);}
     return sheets.join('');
   }
