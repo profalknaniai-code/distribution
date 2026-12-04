@@ -399,19 +399,231 @@ select.pick{width:30px;padding:3px 2px;margin-inline-start:4px;border-color:#cdd
   .pb{page-break-before:always}
 }
 </style>
+<style id="ui2">
+/* ===== واجهة الشاشة (لا تؤثر على أي مطبوعة) ===== */
+@media screen{
+/* السمة الافتراضية: زمردي */
+:root{--font:"Dubai","Segoe UI",Tahoma,Arial,sans-serif;--card:#fff;--ink:#12302e;--mut:#5a706e;--bad:#c0392b;--ok:#157f55;--gold:#dcae4a;
+--bg:#f2f7f6;--top:#dcefea;--line:#dfeae8;--pri:#0f7a70;--pri2:#e5f4f1;--pri3:#c4e8e1;--navy:#0a3a3a;--navy2:#0f5c58;--navy3:#17897a;--edge:#c8dedb;--hov:#7fc3b8;--thl:#2c6663;--thm:#bfe3dc;--rgb:10,58,58;--rgbp:15,122,112;
+--sh:0 1px 2px rgba(var(--rgb),.06),0 8px 24px rgba(var(--rgb),.07)}
+:root[data-theme=navy]{--ink:#17233a;--mut:#5d6b82;--bg:#f0f3fa;--top:#dfe7f8;--line:#e1e7f2;--pri:#2c5cc5;--pri2:#eaf0fd;--pri3:#cddcfa;--navy:#142450;--navy2:#223f80;--navy3:#3566c0;--edge:#cdd8ee;--hov:#8fabe6;--thl:#37508a;--thm:#c8d6f3;--rgb:20,36,80;--rgbp:44,92,197}
+:root[data-theme=plum]{--ink:#2c1a33;--mut:#716078;--bg:#f8f4f8;--top:#efe1ee;--line:#ece2ec;--pri:#8a3a78;--pri2:#f7eaf4;--pri3:#ebcfe4;--navy:#3a1743;--navy2:#5e2765;--navy3:#90417f;--edge:#e2cfe0;--hov:#c793bb;--thl:#6c4272;--thm:#e8cbe4;--rgb:58,23,67;--rgbp:138,58,120;--gold:#e0b25a}
+:root[data-font=din]{--font:"DIN Next LT Arabic","Dubai","Segoe UI",Tahoma,sans-serif}
+:root[data-font=jaz]{--font:"Al-Jazeera-Arabic-Regular","Dubai","Segoe UI",Tahoma,sans-serif}
+:root[data-font=segoe]{--font:"Segoe UI",Tahoma,Arial,sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bg) linear-gradient(180deg,var(--top) 0,var(--bg) 460px) no-repeat;line-height:1.65}
+::selection{background:var(--pri3)}
+
+header{background:linear-gradient(115deg,var(--navy) 0%,var(--navy2) 62%,var(--navy3) 100%);padding:0;border-bottom:3px solid var(--gold);position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 8% -40%,rgba(255,255,255,.16) 0 130px,transparent 131px),radial-gradient(circle at 20% 150%,rgba(255,255,255,.09) 0 120px,transparent 121px)}
+.hw{max-width:1240px;margin:0 auto;padding:18px;display:flex;align-items:center;gap:16px;position:relative;z-index:1}
+.mark{flex:none;width:54px;height:54px;border-radius:15px;display:grid;place-items:center;color:#f4d891;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
+.ht{flex:1;min-width:0}
+header h1{font-size:22px;font-weight:800;line-height:1.4}
+header p{opacity:.8;font-size:13.5px}
+#navCnt{flex:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:30px;padding:6px 18px;font-weight:700;font-size:14px;white-space:nowrap}
+#navCnt:empty{display:none}
+
+nav{justify-content:center;gap:8px;padding:10px 18px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:0 4px 14px rgba(var(--rgb),.06);z-index:8}
+nav button{flex:1 1 0;max-width:240px;display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 12px;background:transparent;color:var(--mut);border:1px solid transparent;border-radius:12px;font-weight:700;font-size:14.5px}
+nav button i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13.5px;background:#e8edf5;color:var(--navy);transition:background .15s,color .15s}
+nav button:hover{background:var(--pri2);color:var(--navy);box-shadow:none;transform:none}
+nav button.on,nav button.on:hover{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 5px 14px rgba(var(--rgb),.25)}
+nav button.on i{background:var(--gold);color:var(--navy)}
+@media(max-width:820px){nav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}nav button{flex:0 0 auto;white-space:nowrap}header p{display:none}}
+
+main{padding:20px 18px 40px;gap:18px}
+.step{gap:18px}
+section.card{border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--sh)}
+section.card>h2,section.card>div>h2{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;color:var(--navy);margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+section.card>h2::before,section.card>div>h2::before{content:"";width:5px;height:22px;border-radius:4px;background:linear-gradient(var(--gold),#b98a2c)}
+.sub,.gtitle{color:var(--navy);font-weight:800}
+.sub{border-inline-start:3px solid var(--gold);padding-inline-start:10px}
+
+/* الأزرار */
+button{border-radius:10px;font-weight:600;padding:8px 16px;background:var(--pri);border-color:var(--pri);box-shadow:0 1px 2px rgba(var(--rgb),.12);transition:background .15s,box-shadow .15s,transform .15s,border-color .15s}
+button:hover{box-shadow:0 5px 14px rgba(var(--rgbp),.24);transform:translateY(-1px)}
+button:active{transform:none;box-shadow:none}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+button:disabled{opacity:.55;cursor:default;transform:none;box-shadow:none}
+button.sec{background:#fff;color:var(--navy2);border-color:var(--edge)}
+button.sec:hover{background:var(--pri2);border-color:var(--hov);box-shadow:0 4px 12px rgba(var(--rgbp),.12)}
+button.del{background:#fff;color:var(--bad);border-color:#efc6c0;box-shadow:none}
+button.del:hover{background:#fdecea;box-shadow:none}
+.actions{gap:10px;margin-top:12px}
+
+#saveBar{align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:var(--sh)}
+#saveBar::before{content:"الحفظ والنسخ";font-weight:800;font-size:13px;color:var(--navy);padding-inline-end:12px;margin-inline-end:4px;border-inline-end:2px solid var(--gold)}
+#saveBar button{font-size:13.5px;padding:6px 13px;border-radius:9px}
+#saveBar button.sec{background:#f6f8fc;border-color:var(--line)}
+#saveBar button.sec:hover{background:var(--pri2);border-color:var(--hov)}
+
+/* الحقول */
+input,select,textarea{border-color:#cfd8e8;border-radius:9px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px rgba(var(--rgbp),.16)}
+input[type=checkbox],input[type=radio]{accent-color:var(--pri)}
+.field{font-weight:600}
+.ic input,.ic select{font-weight:400}
+
+/* الجداول */
+th{background:#f1f5fb;color:var(--navy)}
+.scroll{border-radius:12px;border-color:var(--line)}
+.cmTbl th,.manT thead th,#cmTbl thead th{background:var(--navy);color:#fff;border-color:var(--thl)}
+#cmTbl thead th{padding-top:8px;padding-bottom:8px}
+#cmTbl thead th small{color:var(--thm)}
+#cmTbl th,#cmTbl td{border-inline-start-color:#e6ecf6}
+#cmTbl thead th{border-inline-start-color:var(--thl)}
+.cmTbl tbody tr:nth-child(even):not(.rShort):not(.rMore):not(.sel){background:#f9fbfe}
+.cmTbl .stp{box-shadow:none;border-radius:8px}
+.cmTbl .stp:hover{background:var(--pri);color:#fff}
+table.grid{border-color:var(--navy);background:#fff}
+table.grid th,table.grid td{border-color:#aebbd0}
+table.grid thead th{background:var(--navy);color:#fff;border-color:var(--thl);padding:7px 5px}
+table.grid tbody tr:hover td:not(.floor):not(.over){background:#f3f7fd}
+table.grid tfoot td{background:#e6edf9;color:var(--navy)}
+
+/* بطاقات الأعداد */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.ic{min-width:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 1px 3px rgba(var(--rgb),.05);position:relative;overflow:hidden;--c:var(--pri);--t:var(--pri2)}
+.ic::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:4px;background:var(--c)}
+.ic .i{flex:none;width:48px;height:48px;border-radius:13px;display:grid;place-items:center;font-size:25px;background:var(--t)}
+.ic b{font-size:26px;font-weight:800;color:var(--navy)}
+.ic.t,.ic.n,.ic.e,.ic.c,.ic.a{background:#fff;border-color:var(--line)}
+.ic.n{--c:#157f55;--t:#e4f5ec}.ic.e{--c:#d08700;--t:#fff2dc}.ic.c{--c:#7650b8;--t:#f1eafb}.ic.a{--c:#c04a7c;--t:#fceaf2}
+.ic.file b{font-size:15px}
+
+/* الاستيراد والتنبيهات */
+#drop{border:2px dashed var(--hov);border-radius:16px;padding:38px 24px;background:linear-gradient(180deg,#fff,var(--pri2));transition:background .15s,border-color .15s,transform .15s}
+#drop:hover{border-color:var(--pri);background:var(--pri2)}
+#drop.over{border-color:var(--pri);background:var(--pri3);transform:scale(1.005)}
+#drop b{color:var(--navy);font-size:19px}
+details>summary{font-weight:600;padding:3px 0}
+.noor{border-radius:12px;padding:10px 16px}
+.noorWay{border-radius:10px}
+.okbox{border-radius:14px}
+.warn,.note,.where,.chgBox{border-radius:12px}
+.pend,.edBox,.edForm,.repBox,.rpEnv{border-radius:14px}
+#toast{background:var(--navy);border-inline-start:4px solid var(--gold);border-radius:12px;padding:12px 18px;box-shadow:0 10px 30px rgba(var(--rgb),.35)}
+
+/* إعداد اللجان */
+.box{border:1px solid var(--edge);border-radius:14px;overflow:hidden;padding-bottom:14px;background:#fff}
+.boxHead{background:linear-gradient(115deg,var(--navy),var(--navy2));padding:10px 14px;font-size:16px;border-bottom:2px solid var(--gold)}
+.chk.dashed{border-width:1.5px;border-radius:10px;background:#fff8f7}
+.splitBox{border-top-color:var(--line)}
+.statT{border-collapse:separate;border-spacing:0;border:1px solid var(--edge);border-radius:14px;overflow:hidden}
+.statT td{border:0;border-bottom:1px solid var(--line)}
+.statT tr:last-child td{border-bottom:0}
+.statT td:last-child{color:var(--navy);background:#f1f5fb;font-size:19px}
+.edForm{background:#f7f9fd}
+.edRow .lab{background:var(--pri2);color:var(--navy);border:1px solid var(--edge);border-radius:9px;font-size:13.5px}
+.seg span{border-width:1.5px;border-color:var(--edge);color:var(--navy);border-radius:10px}
+.seg input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.seatBar>div{border-radius:12px;padding:8px 18px}
+
+/* أرقام الجلوس */
+.seatBy{border:1px solid var(--edge);border-radius:12px;background:#f7f9fd}
+.seatGrp{border:1px solid var(--line);border-radius:12px;padding:0 14px;background:#fff}
+.seatGrp[open]{padding-bottom:12px}
+.seatGrp>summary{padding:10px 0}
+
+/* أوراق الإجابة */
+.ansForm .ln{border-radius:12px;background:#f8fafd}
+.ansForm .ln>b{color:var(--navy)}
+.gal button{border-width:1.5px;border-radius:14px;color:var(--ink)}
+.gal button:hover{border-color:var(--hov)}
+.gal button.on{border-color:var(--navy);background:var(--pri2);box-shadow:0 0 0 3px rgba(var(--rgb),.1)}
+#ansView{border-radius:14px;background:#dfe5ef}
+
+/* التقارير */
+.repBox{background:#f8fafd;padding:16px}
+.repBox h3{color:var(--navy)}
+.repList{grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+.repList label{background:#fff;border-radius:12px;padding:12px 14px;font-size:14px;transition:border-color .15s,box-shadow .15s}
+.repList label:hover{border-color:var(--hov);box-shadow:0 4px 12px rgba(var(--rgb),.08)}
+.repList label:has(input:checked){border-color:var(--navy);background:var(--pri2);box-shadow:inset -4px 0 0 var(--gold)}
+#repPrint{border-radius:14px;background:#dfe5ef;padding:16px}
+/* ===== الخط ===== */
+body{font-family:var(--font);font-size:16.5px;text-rendering:optimizeLegibility}
+:root[data-font=segoe] body,:root[data-font=din] body{font-size:15.5px}
+/* أوراق الإجابة تبقى بخطها الأصلي حتى تطابق المطبوع */
+.fsheet,.ans,#ansPrint,.gal .fsheet{font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:16px}
+header h1{font-size:25px;font-weight:700;line-height:1.35}
+header p{font-size:15px}
+nav button{font-size:16px;font-weight:700}
+section.card>h2,section.card>div>h2{font-size:21px;font-weight:700}
+th{font-size:14px;font-weight:700}
+
+.muted{font-size:14.5px}
+.cmTbl .g small{font-size:11.5px}
+/* ===== لمسات لونية ===== */
+header{border-bottom-width:4px}
+.mark{color:#fbe2a4}
+nav button i{background:var(--pri2);color:var(--navy)}
+nav button.on,nav button.on:hover{background:linear-gradient(135deg,var(--navy),var(--navy3))}
+nav button.on i{background:linear-gradient(135deg,#f6d888,var(--gold))}
+button:not(.sec):not(.del):not(.stp):not([style]):not(nav button):not(.gal button):not(.where button){background-image:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,0))}
+section.card{border-radius:18px}
+.boxHead,#cmTbl thead tr{background:linear-gradient(115deg,var(--navy),var(--navy2))}
+.cmTbl .stp{border-color:var(--edge);color:var(--navy2)}
+.cmTbl td.cnt,.cmTbl td.cnt input,.statT td:last-child,table.grid td.no{color:var(--navy2)}
+table.grid td.floor{background:var(--pri2)}
+.cmTbl tfoot td:not(.capT):not(.bad){background:var(--pri2)}
+.cmTbl tbody tr:nth-child(even):not(.rShort):not(.rMore):not(.sel){background:color-mix(in srgb,var(--pri2) 35%,#fff)}
+th{background:var(--pri2)}
+.statT td:last-child,.seatBy,.edForm,.ansForm .ln,.repBox{background:color-mix(in srgb,var(--pri2) 40%,#fff)}
+.ic{background:linear-gradient(160deg,#fff 55%,var(--t))}
+.ic.t,.ic.n,.ic.e,.ic.c,.ic.a{background:linear-gradient(160deg,#fff 55%,var(--t))}
+.ic .i{background:#fff;box-shadow:0 2px 8px rgba(var(--rgb),.1)}
+#ansView,#repPrint{background:color-mix(in srgb,var(--pri2) 55%,#dfe3ea)}
+
+details.fold{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 14px}
+details.fold>summary{padding:12px 0;font-size:17px;font-weight:700;color:var(--navy)}
+details.fold[open]{padding-bottom:14px}
+details.fold[open]>summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+/* جدول التوزيع في صفحة الطباعة مطوي على الشاشة، ويُطبع كالمعتاد */
+#gridWrap{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 14px}
+#gridWrap>h2{display:flex;align-items:center;gap:10px;margin:0!important;padding:12px 0;border-bottom:0;font-size:17px;font-weight:700;color:var(--navy);text-align:start!important;cursor:pointer}
+#gridWrap>h2::before{content:"◀";font-size:11px;width:auto;height:auto;background:none}
+#gridWrap.open{padding-bottom:14px}
+#gridWrap.open>h2{border-bottom:1px solid var(--line);margin:0 0 10px!important}
+#gridWrap.open>h2::before{content:"▼"}
+#gridWrap:not(.open)>div{display:none}
+/* ===== أداة المظهر ===== */
+#uiPick{flex:none;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:30px;padding:5px 8px 5px 14px}
+#uiPick b{font-size:13px;font-weight:500;opacity:.85}
+#uiPick button{width:24px;height:24px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:var(--dot);box-shadow:none}
+#uiPick button[aria-pressed=true]{border-color:#fff;outline:2px solid var(--gold);outline-offset:1px}
+#uiPick select{width:auto;padding:2px 8px;font-size:13px;border-radius:20px;background:#fff;color:#1d2433;border:0}
+@media(max-width:900px){.hw{flex-wrap:wrap}}
+
+}
+@media screen and (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
+</style>
 </head>
 <body>
 <header>
-  <h1>برنامج إدارة الاختبارات وتوزيع اللجان</h1>
-  <p>استورد بيانات الطلاب من أي ملف، ثم أعدّ اللجان على مقرات المدرسة، واطبع جدول التوزيع وكشوف اللجان</p>
+  <div class="hw">
+    <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"/><path d="M12 6.5v13"/></svg></div>
+    <div class="ht"><h1>برنامج إدارة الاختبارات وتوزيع اللجان</h1><p>استورد بيانات الطلاب من أي ملف، ثم أعدّ اللجان على مقرات المدرسة، واطبع جدول التوزيع وكشوف اللجان</p></div>
+    <div id="uiPick" class="noprint">
+      <b>المظهر</b>
+      <button type="button" data-t="teal" style="--dot:#17897a" title="زمردي" aria-label="زمردي" onclick="uiSet('theme','teal')"></button>
+      <button type="button" data-t="navy" style="--dot:#3566c0" title="كحلي" aria-label="كحلي" onclick="uiSet('theme','navy')"></button>
+      <button type="button" data-t="plum" style="--dot:#90417f" title="عنابي" aria-label="عنابي" onclick="uiSet('theme','plum')"></button>
+      <select id="uiFont" aria-label="الخط" onchange="uiSet('font',this.value)">
+        <option value="dubai">خط دبي</option><option value="din">خط DIN</option><option value="jaz">خط الجزيرة</option><option value="segoe">خط ويندوز</option>
+      </select>
+    </div>
+    <span class="cnt" id="navCnt"></span>
+  </div>
 </header>
 <nav>
-  <button id="nav1" onclick="go(1)">1 · بيانات الطلاب</button>
-  <button id="nav2" onclick="go(2)">2 · إعداد اللجان</button>
-  <button id="nav4" onclick="go(4)">3 · توزيع أرقام الجلوس</button>
-  <button id="nav5" onclick="go(5)">4 · أوراق الإجابة</button>
-  <button id="nav3" onclick="go(3)">5 · النتائج والطباعة</button>
-  <span class="cnt" id="navCnt"></span>
+  <button id="nav1" onclick="go(1)"><i>1</i><span>بيانات الطلاب</span></button>
+  <button id="nav2" onclick="go(2)"><i>2</i><span>إعداد اللجان</span></button>
+  <button id="nav4" onclick="go(4)"><i>3</i><span>توزيع أرقام الجلوس</span></button>
+  <button id="nav5" onclick="go(5)"><i>4</i><span>أوراق الإجابة</span></button>
+  <button id="nav3" onclick="go(3)"><i>5</i><span>النتائج والطباعة</span></button>
 </nav>
 <main>
 <div id="saveBar" class="noprint">
@@ -590,7 +802,7 @@ select.pick{width:30px;padding:3px 2px;margin-inline-start:4px;border-color:#cdd
           <option value="class">فصل واحد فقط في كل لجنة</option>
         </select></label>
     </div>
-    <label class="chk" style="margin-top:8px"><input type="checkbox" id="sepType" onchange="readSettings();autoSync()"> لكل نظام لجان مستقلة: يُجمع طلاب التعليم الإلكتروني (وإعادة الإصدار) في لجان خاصة بعد لجان الانتظام</label>
+    <label class="chk" style="margin-top:8px"><input type="checkbox" id="sepType" onchange="readSettings();autoSync()"> لكل نظام لجان مستقلة: يُجمع طلاب التعليم الإلكتروني في لجان خاصة بعد لجان الانتظام</label>
     <p class="muted" id="composeHint" style="margin:6px 0 0"></p>
 
     <div class="sub">③ حجم اللجان</div>
@@ -853,8 +1065,10 @@ select.pick{width:30px;padding:3px 2px;margin-inline-start:4px;border-color:#cdd
       <div class="actions"><button onclick="printRep()">🖨 طباعة التقرير المحدد</button></div>
     </div>
     <div id="repPrint"></div>
-    <h2 style="margin-top:14px;text-align:center" id="gridTitle">توزيع الطلاب على اللجان</h2>
-    <div style="overflow:auto"><table id="out" class="grid"></table></div>
+    <div id="gridWrap">
+      <h2 style="margin-top:14px;text-align:center" id="gridTitle" tabindex="0" title="اضغط لإظهار الجدول أو إخفائه" onclick="this.parentNode.classList.toggle('open')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">توزيع الطلاب على اللجان</h2>
+      <div style="overflow:auto"><table id="out" class="grid"></table></div>
+    </div>
     <div class="pb"></div>
     <h2 style="margin-top:18px;text-align:center">مجموع طلاب المدرسة</h2>
     <div id="school"></div>
@@ -6815,10 +7029,10 @@ const DEF={students:[],files:[],maps:{},
 let S=load(),PEND=[],last=null,LASTIMP=[];
 if(!S.seatStarts){S.seatStarts={};S.seatMode='list';}
 /* «انتساب» تغيّر اسمه إلى «تعليم إلكتروني»: تُحوَّل البيانات المحفوظة سابقاً */
-(function(){const fix=x=>{if(x&&x.type==='a')x.type='e';};
+(function(){const fix=x=>{if(x&&x.type==='a')x.type='e';if(x&&x.type==='r')x.type='n';};
   (S.students||[]).forEach(fix);(S.files||[]).forEach(f=>(f.held||[]).forEach(fix));
   Object.values(S.maps||{}).forEach(m=>fix(m&&m.cst));
-  if(S.scopeType==='a')S.scopeType='e';})();
+  if(S.scopeType==='a')S.scopeType='e';if(S.scopeType==='r')S.scopeType='all';})();
 function load(){try{return Object.assign({},JSON.parse(JSON.stringify(DEF)),JSON.parse(localStorage.getItem(KEY)))}catch(e){return JSON.parse(JSON.stringify(DEF))}}
 function save(){
   try{localStorage.setItem(KEY,JSON.stringify(S))}
@@ -6836,12 +7050,12 @@ function gradeRank(s){s=norm(s);
   return st*100+no;}
 const gCmp=(a,b)=>gradeRank(a)-gradeRank(b)||natCmp(a,b);
 /* أنظمة الدراسة */
-const TYPES=['n','e','r'];
-const TL={n:'انتظام',r:'إعادة إصدار',e:'تعليم إلكتروني'};
-const TI={n:'🪑',r:'🔁',e:'💻'};
-const TC={n:'n',r:'c',e:'e'};
+const TYPES=['n','e'];
+const TL={n:'انتظام',e:'تعليم إلكتروني'};
+const TI={n:'🪑',e:'💻'};
+const TC={n:'n',e:'e'};
 function isElectronic(v){return /الكترون|عن بعد|افتراض|منصه|اون ?لاين|online|e-?learning/i.test(norm(v));}
-function typeOf(v){const x=norm(v);if(/اعاده اصدار|اعاده الشهاده/.test(x))return 'r';if(/انتساب|منتسب/.test(x)||isElectronic(x))return 'e';return 'n';}
+function typeOf(v){const x=norm(v);if(/انتساب|منتسب/.test(x)||isElectronic(x))return 'e';return 'n';}
 const typeOpts=(sel,all)=>(all?`<option value="all"${sel==='all'?' selected':''}>الكل</option>`:'')+TYPES.map(t=>`<option value="${t}"${sel===t?' selected':''}>${TL[t]}</option>`).join('');
 let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',4500);}
 function busy(m){const b=document.getElementById('busy');b.style.display=m?'block':'none';b.textContent=m||'';}
@@ -7316,20 +7530,22 @@ function renderReport(){
       <div class="actions"><button onclick="go(2)">متابعة: إعداد اللجان ⬅</button><button class="sec" onclick="LASTIMP.splice(${i},1);renderReport()">إخفاء</button></div></div>`;
   }).join('');
 }
+const FOLD={src:false,tbl:false,stu:false};
+const foldTag=(k,title)=>`<details class="fold"${FOLD[k]?' open':''} ontoggle="FOLD.${k}=this.open"><summary>${title}</summary>`;
 function renderData(){
   const has=S.students.length>0;
   document.getElementById('dataBox').style.display=has||heldAll().length?'block':'none';
   document.getElementById('emptyBox').style.display=has?'none':'block';
   document.getElementById('navCnt').textContent=has?S.students.length+' طالب':'';
   if(!has){['files','summary','studentsBox'].forEach(id=>document.getElementById(id).innerHTML='');return;}
-  document.getElementById('files').innerHTML='<h2>📄 المصادر</h2><div class="cards">'+S.files.map((f,i)=>{
+  document.getElementById('files').innerHTML=foldTag('src','📄 المصادر ('+S.files.length+')')+'<div class="cards">'+S.files.map((f,i)=>{
     const m=f.meta||{},w=[];
     if(m.pages)w.push(m.pages+' ورقة');
     if(m.skipped)w.push('⚠ '+m.skipped+' ورقة لم تُعرف');
     if(f.held&&f.held.length)w.push('🚫 '+f.held.length+' غير مستمر');
     if(m.dups)w.push(m.dups+' مكرر');
     const gl=gradeLines(S.students.filter(x=>x.src===f.name)).map(l=>`${esc(l.gr)}: ${l.total}`).join(' · ');
-    return `<div class="ic file"><div class="i">📄</div><div><b style="font-size:14px">${esc(f.name)}</b><span>${f.count} طالب${w.length?' · '+w.join(' · '):''}</span>${gl?`<span style="display:block">${gl}</span>`:''}</div><button class="del xl" title="حفظ هذه القاعدة في ملف Excel" onclick="excelFile(${i})">📗</button><button class="del" title="حذف قاعدة البيانات" onclick="removeFile(${i})">🗑</button></div>`;}).join('')+'</div>';
+    return `<div class="ic file"><div class="i">📄</div><div><b style="font-size:14px">${esc(f.name)}</b><span>${f.count} طالب${w.length?' · '+w.join(' · '):''}</span>${gl?`<span style="display:block">${gl}</span>`:''}</div><button class="del xl" title="حفظ هذه القاعدة في ملف Excel" onclick="excelFile(${i})">📗</button><button class="del" title="حذف قاعدة البيانات" onclick="removeFile(${i})">🗑</button></div>`;}).join('')+'</div></details>';
   const g=groupsOf(S.students),ts=typesIn(S.students),lines=gradeLines(S.students),T=S.students.length;
   let h='<h2 style="margin-top:16px">📊 ملخص عام</h2><div class="cards">'+card('👥','إجمالي الطلاب',T,'t')+card('🏫','إجمالي الفصول',g.length,'c')+
     ts.map(t=>card(TI[t],'طلاب '+TL[t],sum(lines.map(l=>l.c[t])),TC[t])).join('')+card('📚','عدد الصفوف',lines.length,'c')+'</div>';
@@ -7337,24 +7553,24 @@ function renderData(){
     const L=g.filter(x=>x.grade===l.gr);
     h+=`<h3 class="gtitle">${esc(l.gr)}</h3><div class="cards">`+card('👥','إجمالي طلاب الصف',l.total,'t')+card('🏫','عدد فصول الصف',L.length,'c')+ts.map(t=>card(TI[t],TL[t],l.c[t],TC[t])).join('')+'</div>';
   }
-  h+=`<h2 style="margin-top:18px">🗂 جدول التفريغ: الصف / الفصل / النظام / العدد</h2><table><thead><tr><th>الصف</th><th>الفصل</th>${ts.map(t=>`<th>${TL[t]}</th>`).join('')}<th>إجمالي الفصل</th></tr></thead><tbody>`;
+  h+=foldTag('tbl','🗂 جدول التفريغ: الصف / الفصل / النظام / العدد')+`<table><thead><tr><th>الصف</th><th>الفصل</th>${ts.map(t=>`<th>${TL[t]}</th>`).join('')}<th>إجمالي الفصل</th></tr></thead><tbody>`;
   for(const l of lines){
     const L=g.filter(x=>x.grade===l.gr);
     L.forEach((x,i)=>{h+=`<tr><td>${i?'':esc(l.gr)}</td><td>${esc(x.cls||'—')}</td>${ts.map(t=>`<td>${x.c[t]||''}</td>`).join('')}<td><b>${x.total}</b></td></tr>`;});
     h+=`<tr class="vh"><td colspan="2">إجمالي ${esc(l.gr)} (${L.length} فصل)</td>${ts.map(t=>`<td>${l.c[t]}</td>`).join('')}<td>${l.total}</td></tr>`;
   }
-  h+=`<tr class="vh"><td colspan="2">الإجمالي العام (${g.length} فصل)</td>${ts.map(t=>`<td>${sum(lines.map(l=>l.c[t]))}</td>`).join('')}<td>${T}</td></tr></tbody></table><div class="actions noprint"><button class="sec" onclick="exportTable()">تصدير جدول التفريغ (CSV)</button></div>`;
+  h+=`<tr class="vh"><td colspan="2">الإجمالي العام (${g.length} فصل)</td>${ts.map(t=>`<td>${sum(lines.map(l=>l.c[t]))}</td>`).join('')}<td>${T}</td></tr></tbody></table><div class="actions noprint"><button class="sec" onclick="exportTable()">تصدير جدول التفريغ (CSV)</button></div></details>`;
   document.getElementById('summary').innerHTML=h;
   renderStudentsBox();
 }
 function renderStudentsBox(){
   const grades=[...new Set(S.students.map(x=>x.grade))].sort(gCmp);
-  document.getElementById('studentsBox').innerHTML=`<h2 style="margin-top:18px">👤 قائمة الطلاب (قابلة للتعديل)</h2>
+  document.getElementById('studentsBox').innerHTML=foldTag('stu','👤 قائمة الطلاب (قابلة للتعديل)')+`
   <div class="row noprint"><label class="field">بحث بالاسم أو الهوية<input id="stuQ" oninput="renderStuRows()"></label>
   <label class="field">الصف<select id="stuG" onchange="stuGrade()"><option value="">الكل</option>${grades.map(g=>`<option value="${esc(g)}">${esc(g)}</option>`).join('')}</select></label>
   <label class="field">الفصل<select id="stuC" onchange="renderStuRows()"><option value="">الكل</option></select></label>
   <label class="field">النظام<select id="stuT" onchange="renderStuRows()"><option value="">الكل</option>${typeOpts('')}</select></label>
-  <button class="sec" onclick="exportStudents()">تصدير القائمة (CSV)</button></div><div id="stuRows"></div>`;
+  <button class="sec" onclick="exportStudents()">تصدير القائمة (CSV)</button></div><div id="stuRows"></div></details>`;
   stuGrade();
 }
 function stuGrade(){
@@ -7418,7 +7634,7 @@ const gradeKey=g=>{const r=gradeRank(g);return r>100&&r%100<99?String(r):norm(g)
 /* يكتب x.seat لكل طالب في القائمة، ويعيد صفوف جدول الأرقام */
 function numberSeats(list,s){
   const st=s.seatStarts||{},m=new Map();
-  const row=(gk,type,grade)=>{const key=gk+'|'+type;if(!m.has(key))m.set(key,{key,gk,type,grade,list:[],follow:[]});return m.get(key);};
+  const row=(gk,type,grade)=>{const key=gk+'|'+type;if(!m.has(key))m.set(key,{key,gk,type,grade,list:[]});return m.get(key);};
   Object.keys(SEATDEF).forEach(k=>{const [gk,t]=k.split('|');row(gk,t,SEATGRADE[gk]);});
   for(const x of list){const gk=gradeKey(x.grade),r=row(gk,x.type,x.grade);r.list.push(x);r.grade=SEATGRADE[gk]||x.grade;}
   const fixed=Object.keys(SEATDEF),pos=r=>{const i=fixed.indexOf(r.key);return i<0?99:i;};
@@ -7427,22 +7643,17 @@ function numberSeats(list,s){
   let auto=7001;
   for(const r of rows){
     const typed=+st[r.key]>0?Math.floor(+st[r.key]):0;
-    // طلاب إعادة الإصدار يكمّلون تسلسل انتظام صفهم، ما لم يُكتب لهم رقم بداية
-    r.parent=!typed&&r.type==='r'&&m.get(r.gk+'|n')&&m.get(r.gk+'|n').list.length?m.get(r.gk+'|n'):null;
     r.def=SEATDEF[r.key]||0;
-    if(!r.def&&!r.parent){r.def=auto;auto+=1000;}
+    if(!r.def){r.def=auto;auto+=1000;}
     r.start=typed||r.def;
     const byMode=s.seatBy==='class'?(a,b)=>natCmp(a.cls,b.cls)||byName(a,b):byName;
     r.list.sort((a,b)=>(a.late?1:0)-(b.late?1:0)||(a.late?a.late-b.late:byMode(a,b)));
-    if(r.parent)r.parent.follow.push(r);
   }
   for(const r of rows){
-    if(r.parent)continue;
     let n=r.start;
     /* المضافون يدوياً يأخذون أرقامهم بعد آخر طالب، فلا يتزحزح رقم أحد */
-    const chain=[r,...r.follow];
-    for(const late of [false,true])for(const q of chain)for(const x of q.list)if(!!x.late===late)x.seat=n++;
-    for(const q of chain){const v=q.list.map(x=>x.seat);q.from=v.length?Math.min(...v):'';q.to=v.length?Math.max(...v):'';}
+    for(const late of [false,true])for(const x of r.list)if(!!x.late===late)x.seat=n++;
+    const v=r.list.map(x=>x.seat);r.from=v.length?Math.min(...v):'';r.to=v.length?Math.max(...v):'';
     r.span=n>r.start?[r.start,n-1]:null;
   }
   return rows;
@@ -7511,7 +7722,7 @@ function renderSeats(){
   document.querySelectorAll('input[name=seatBy]').forEach(x=>x.checked=x.value===(byCls?'class':'grade'));
   document.getElementById('seatByHint').innerHTML=(byCls?'تُرتَّب أسماء الطلاب <b>هجائياً داخل كل فصل</b>، وتتسلسل الأرقام فصلاً بعد فصل داخل الصف الواحد.':'تُرتَّب أسماء طلاب <b>الصف كاملاً هجائياً</b> (من جميع الفصول معاً).')+' يبدأ الترقيم من الرقم المكتوب في خانة «يبدأ من»؛ غيّره كما تريد، أو أفرغ الخانة للرجوع إلى الافتراضي.';
   document.getElementById('seatCfg').innerHTML=`<thead><tr><th>الصف</th><th>النظام</th><th>عدد الطلاب</th><th>يبدأ من</th><th>أرقام الجلوس</th></tr></thead><tbody>`+
-    rows.map(r=>`<tr><td><b>${esc(r.grade)}</b></td><td>${TL[r.type]}</td><td>${r.list.length}</td><td><input type="number" min="1" style="width:110px;text-align:center;font-weight:700" data-k="${esc(r.key)}" value="${r.parent?'':r.start}" placeholder="${r.parent?'يتبع الانتظام':r.def}" onchange="setSeatStart(this.dataset.k,this.value)"></td><td>${r.list.length?r.from+' – '+r.to:'<span class="muted">لا يوجد طلاب</span>'}</td></tr>`).join('')+
+    rows.map(r=>`<tr><td><b>${esc(r.grade)}</b></td><td>${TL[r.type]}</td><td>${r.list.length}</td><td><input type="number" min="1" style="width:110px;text-align:center;font-weight:700" data-k="${esc(r.key)}" value="${r.start}" placeholder="${r.def}" onchange="setSeatStart(this.dataset.k,this.value)"></td><td>${r.list.length?r.from+' – '+r.to:'<span class="muted">لا يوجد طلاب</span>'}</td></tr>`).join('')+
     `</tbody><tfoot><tr><td colspan="2">المجموع</td><td>${L.length}</td><td colspan="2"></td></tr></tfoot>`;
   const w=seatOverlaps(rows);
   if(!L.length)w.push('لا توجد بيانات طلاب: استورد ملف نور أولاً.');
@@ -8199,11 +8410,10 @@ function renderResults(r){
     <tr><td colspan="3">مجموع الطلاب في المرحلة</td>${grades.map(g=>{const idx=cols.map((c,i)=>c.g===g?i:-1).filter(i=>i>=0);return `<td colspan="${idx.length}">${sum(idx.map(i=>colTot[i]))}</td>`;}).join('')}<td></td></tr></tfoot>`;
   document.getElementById('out').innerHTML=h;
   // مجموع طلاب المدرسة
-  const all=r.cm.flatMap(c=>c.studs).filter(x=>x.grade!==NOGRADE),ts=typesIn(all).filter(t=>t!=='r'),nr=all.filter(x=>x.type==='r').length;
+  const all=r.cm.flatMap(c=>c.studs).filter(x=>x.grade!==NOGRADE),ts=typesIn(all);
   document.getElementById('school').innerHTML=`<table class="grid schoolSum"><thead><tr><th>الصف</th>${ts.map(t=>`<th>${TL[t]}</th>`).join('')}<th>المجموع</th></tr></thead><tbody>`+
-    grades.map(g=>`<tr><td>${esc(g)}</td>${ts.map(t=>`<td>${all.filter(x=>x.grade===g&&x.type===t).length}</td>`).join('')}<td class="tot">${all.filter(x=>x.grade===g&&x.type!=='r').length}</td></tr>`).join('')+
-    `</tbody><tfoot><tr><td>المجموع</td>${ts.map(t=>`<td>${all.filter(x=>x.type===t).length}</td>`).join('')}<td class="tot">${all.filter(x=>x.type!=='r').length}</td></tr></tfoot></table>
-    <table class="grid schoolSum"><tr><th>مجموع طلاب إعادة إصدار الشهادة</th></tr><tr><td class="tot" style="font-size:18px">${nr}</td></tr></table>
+    grades.map(g=>`<tr><td>${esc(g)}</td>${ts.map(t=>`<td>${all.filter(x=>x.grade===g&&x.type===t).length}</td>`).join('')}<td class="tot">${all.filter(x=>x.grade===g).length}</td></tr>`).join('')+
+    `</tbody><tfoot><tr><td>المجموع</td>${ts.map(t=>`<td>${all.filter(x=>x.type===t).length}</td>`).join('')}<td class="tot">${all.length}</td></tr></tfoot></table>
     <table class="grid schoolSum"><tr><th>إجمالي طلاب المدرسة في اللجان</th></tr><tr><td class="tot" style="font-size:18px">${r.placed-ng}</td></tr></table>`;
   // ملخص الأدوار
   const fl=[...new Set(r.cm.map(c=>c.floor))];
@@ -8262,7 +8472,7 @@ function envHtml(l){
   const exams=examList().length?examList():[{g:'all',s:'',day:'',date:''}],out=[],all=repData().all;
   const L=l.filter(x=>x.grade!==NOGRADE&&x.type!=='e'),byCm=REP.envBy==='cm'||REP.cm!=='all';
   const grades=[...new Set(L.map(x=>x.grade))].sort(gCmp);
-  const page=(e,label,count,where)=>slide('env',`<div class="ttl">ظرف أوراق إجابة الطلاب</div><div class="band">${pair('المادة',e.s)}${where?pair('اللجنة',where.cm,where.room):''}</div><div class="cards" style="grid-template-columns:1.25fr 1fr 1fr">${card2(label,count)}${card2('الحاضرون','')}${card2('الغائبون','')}</div><div class="band env2">${pair('اليوم',e.day)}${pair('التاريخ',e.date?enNum(e.date)+' هـ':' '.repeat(8)+'/'+' '.repeat(8)+'/'+' '.repeat(8)+'14   هـ')}</div><div class="chk3"><div style="background:#fdf6d8;color:#8a6d00"><i></i>نُسخت</div><div style="background:#e3f4e8;color:#17703a"><i></i>صُححت</div><div style="background:#fbe7e7;color:#a62323"><i></i>رُوجعت</div></div>`);
+  const page=(e,label,count,where)=>slide('env',`<div class="ttl">ظرف أوراق إجابة الطلاب</div><div class="band">${pair('المادة',e.s)}${where?pair('اللجنة',where.cm,where.room):''}</div><div class="cards" style="grid-template-columns:1.25fr 1fr 1fr">${card2(label,count)}${card2('الحاضرون','')}${card2('الغائبون','')}</div><div class="band env2">${pair('اليوم',e.day)}${pair('التاريخ',e.date?enNum(e.date)+' هـ':' '.repeat(8)+'/'+' '.repeat(8)+'/'+' '.repeat(8)+examYear()+' هـ')}</div><div class="chk3"><div style="background:#fdf6d8;color:#8a6d00"><i></i>نُسخت</div><div style="background:#e3f4e8;color:#17703a"><i></i>صُححت</div><div style="background:#fbe7e7;color:#a62323"><i></i>رُوجعت</div></div>`);
   for(const e of exams){
     for(const g of grades){
       if(e.g!=='all'&&e.g!==g)continue;
@@ -8708,7 +8918,7 @@ function renderAns(){
   const grades=[...new Set(SEC3.concat(L.map(x=>x.grade).filter(g=>g===NOGRADE||gradeLike(g)).sort(gCmp)))],cnt=g=>L.filter(x=>x.grade===g).length;
   if(!grades.includes(a.grade)||(!cnt(a.grade)&&!S.gradeFixed))a.grade=grades.find(cnt)||grades[0];
   S.gradeFixed=1;
-  const inG=L.filter(x=>x.grade===a.grade),types=TYPES.filter(t=>t!=='r'||inG.some(x=>x.type===t)),cls=[...new Set(inG.filter(x=>a.type==='all'||!types.includes(a.type)||x.type===a.type).map(x=>x.cls))].sort(natCmp);
+  const inG=L.filter(x=>x.grade===a.grade),types=TYPES,cls=[...new Set(inG.filter(x=>a.type==='all'||!types.includes(a.type)||x.type===a.type).map(x=>x.cls))].sort(natCmp);
   if(a.type!=='all'&&!types.includes(a.type))a.type='all';
   if(a.cls!=='all'&&!cls.includes(a.cls))a.cls='all';
   v('aGrade').innerHTML=optList(grades.map(g=>[g,`${g} (${cnt(g)})`]),a.grade);
@@ -8962,6 +9172,14 @@ resetRooms=guard(resetRooms,'استبدال المقرات');edDel=guard(edDel,'
 manZero=guard(manZero,'تصفير جدول التوزيع');manCopy=guard(manCopy,'نسخ التوزيع الآلي فوق اليدوي');fitCaps=guard(fitCaps,'توزيع الأعداد حسب السعة');
 formDel=guard(formDel,'حذف قالب ورقة الإجابة');formReset=guard(formReset,'إرجاع قالب ورقة الإجابة');
 bindSettings();renderAll();applyHideId();go(1);
+</script>
+<script>
+/* مظهر الشاشة (اللون والخط): يُحفظ في هذا المتصفح وحده */
+function uiGet(){try{return JSON.parse(localStorage.getItem('exam-ui'))||{}}catch(e){return {}}}
+function uiShow(u){const r=document.documentElement,th=u.theme||'teal',f=u.font||'dubai';r.dataset.theme=th;r.dataset.font=f;
+  document.querySelectorAll('#uiPick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===th));document.getElementById('uiFont').value=f;}
+function uiSet(k,v){const u=uiGet();u[k]=v;try{localStorage.setItem('exam-ui',JSON.stringify(u))}catch(e){}uiShow(u);}
+uiShow(uiGet());
 </script>
 </body>
 </html>
