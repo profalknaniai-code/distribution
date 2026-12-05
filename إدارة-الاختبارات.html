@@ -309,6 +309,8 @@ select.pick{width:30px;padding:3px 2px;margin-inline-start:4px;border-color:#cdd
 .s63 .lb{padding:1.5mm 3mm;gap:.5mm}
 .lb .ln1{font-family:'eKalemDuz','eKalemLocal','Sakkal Majalla',serif;font-size:15pt;font-weight:400;line-height:1.45;padding-bottom:1.4mm}
 .s63 .lb .ln1{font-size:12.5pt;line-height:1.4;padding-bottom:1mm}
+.lb .ln1 .yy{display:inline-block;position:relative;line-height:1}
+.yfont .lb .ln1 .yy::after{content:"";position:absolute;left:.15em;top:1.04em;width:.19em;height:.07em;border-radius:.035em;background:currentColor;transform:rotate(-14deg);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .lb .lseat{display:flex;align-items:center;justify-content:center;gap:3mm;background:var(--ink);color:#fff;border-radius:1.8mm;height:9.5mm;font-size:11pt;font-weight:700}
 .lb .lseat b{font-size:19pt;font-weight:800;line-height:1}
 .s63 .lb .lseat{height:8.5mm}
@@ -1080,7 +1082,7 @@ details.fold[open]>summary{border-bottom:1px solid var(--line);margin-bottom:10p
         <button class="sec" onclick="examAdd()">➕ إضافة مادة</button>
         <datalist id="rpSubj"></datalist>
       </div>
-      <div class="repLn" id="rpLblBox" style="display:none"><label class="field">مقاس ورقة الملصقات (3 × 7)<select id="rpSize" onchange="repSet('size',this.value)"><option value="70">70 × 42.3 ملم (تملأ الورقة بلا هوامش)</option><option value="63">63.5 × 38.1 ملم (بهوامش حول الورقة)</option></select></label></div>
+      <div class="repLn" id="rpLblBox" style="display:none"><label class="field">مقاس ورقة الملصقات (3 × 7)<select id="rpSize" onchange="repSet('size',this.value)"><option value="70">70 × 42.3 ملم (تملأ الورقة بلا هوامش)</option><option value="63">63.5 × 38.1 ملم (بهوامش حول الورقة)</option></select></label><label class="chk"><input type="checkbox" id="rpHz" onchange="hzSet('off',!this.checked)"> إضافة الهمزات والياءات للأسماء في الملصقات</label><label class="field" style="flex:2 1 280px">تصحيحات أخرى (اكتب الاسم كما يُطبع: بالهمزة، أو بـ«ى» ليبقى بلا نقط)<input id="rpHzx" placeholder="مثال: رائد وائل الأحمدي شذى" onchange="hzSet('extra',this.value)"></label></div>
       <div class="actions"><button onclick="printRep()">🖨 طباعة التقرير المحدد</button></div>
     </div>
     <div id="repPrint"></div>
@@ -8456,6 +8458,55 @@ function exportCsv(){
 }
 
 /* ===================== تقارير اللجان ===================== */
+/* ===== همزات الأسماء في ملصقات الطلاب: تغيّر الكتابة المطبوعة وحدها، لا البيانات ولا الترتيب ولا أرقام الجلوس ===== */
+const HZNAMES='أحمد أمجد أنس أيمن أيوب أكرم أشرف أنور أمين أمير أديب أوس أسيد أسيل أصيل أسامة أسعد أسلم أمل أنمار أبرار أحلام أفنان أروى أسماء أثير أيهم أرقم أبان أبي أدهم أريج أزهر أسد أشجع أصيلان أعجب أكثم أنيس أوسم أويس أيسر أحسن أمان أنصاري أبشر أنعم أحنف أمامة أسوة إبراهيم إسماعيل إسحاق إسحق إدريس إلياس إياد إياس إيهاب إحسان إسلام إيمان إقبال إمام إخلاص إلهام إبتهال آدم آسر آصف آمال آمنة آسيا آلاء فؤاد مؤيد مؤمن لؤي رؤى رؤوف مؤنس مأمون رأفت رأس يأمن علاء ضياء بهاء الإله';
+const HZAL='أحمد أحمدي أحمري أنصاري أسمري أسلمي أيوبي إبراهيم أمير أمين أشقر أشرم أسود أزوري أزدي أهدل أحول أقرع أكلبي ألمعي أشعري أثوري أبيض أحسائي أفغاني أركاني أحيدب أحيمر أصقه أشول أحوس أنور أسعد أيداء أطرم أعرج أعمى أصم إدريسي إسماعيل إسحاق إمام إله أحد أعلى أول أكرم أشرف آدم';
+const hzKey=w=>w.replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ء$/,'').replace(/ة$/,'ه').replace(/ى$/,'ي');
+function hzMaps(){
+  const w=new Map(),al=new Map();
+  HZNAMES.split(' ').forEach(c=>w.set(hzKey(c),c));
+  HZAL.split(' ').forEach(c=>al.set(hzKey(c),c));
+  String((S.hamza||{}).extra||'').split(/[\s،,]+/).filter(c=>/[أإآؤئء]/.test(c)).forEach(c=>{if(/^ال./.test(c))al.set(hzKey(c.slice(2)),c.slice(2));else w.set(hzKey(c),c);});
+  return {w,al};
+}
+/* ينقل الهمزة من الكتابة الصحيحة إلى كلمة الطالب، ولا يغيّر أي حرف آخر */
+function hzPut(word,right){
+  if(!right||/[أإآؤئء]/.test(word))return word;
+  const addEnd=right.endsWith('ء'),base=addEnd?right.slice(0,-1):right;
+  if(base.length!==word.length)return word;
+  const out=[...word];
+  [...base].forEach((ch,i)=>{if('أإآؤئ'.includes(ch))out[i]=ch;});
+  return out.join('')+(addEnd?'ء':'');
+}
+function hzWord(word,m){
+  if(m.w.has(hzKey(word)))return hzPut(word,m.w.get(hzKey(word)));
+  let r;
+  if((r=/^(عبدال|ال|وال|بال)(.{2,})$/.exec(word))&&m.al.has(hzKey(r[2])))return r[1]+hzPut(r[2],m.al.get(hzKey(r[2])));
+  if((r=/^(ابو|ابا)(.{3,})$/.exec(word)))return 'أ'+word.slice(1,3)+hzWord(r[2],m);
+  if(word==='ابو'||word==='ابا')return 'أ'+word.slice(1);
+  return word;
+}
+/* قاعدة الطلاب قد تكتب الياء الأخيرة «ى»: تُطبع «ي» إلا في الأسماء المقصورة أصلاً */
+const MAQSURA='موسى عيسى يحيى مصطفى مرتضى مجتبى منتهى مرتجى مثنى معلى يعلى ليلى سلمى لمى منى هدى رؤى تقى نهى ضحى ذكرى بشرى يسرى كسرى حسنى مولى أعلى';
+function yaWord(w){
+  if(!w.endsWith('ى')||w.length<3)return w;
+  const bare=x=>x.replace(/[أإآ]/g,'ا').replace(/ؤ/g,'و');
+  const keep=(MAQSURA+' '+String((S.hamza||{}).extra||'')).split(/[\s،,]+/).filter(x=>x.endsWith('ى')).map(bare);
+  const b=bare(w),forms=[b,b.replace(/^(عبدال|وال|بال|ال|ابو)/,''),b.replace(/^عبد/,'')];
+  /* «الأعلى» و«المولى» مقصورة، أما «على» وحدها فاسم «علي» */
+  if(b!=='على'&&forms.some(f=>f!=='على'&&keep.includes(f)))return w;
+  if(/^(عبدال|ال)(اعلى|معلى|مولى)$/.test(b))return w;
+  return w.slice(0,-1)+'ي';
+}
+function hzName(name){
+  if(S.hamza&&S.hamza.off)return name;
+  const m=hzMaps(),parts=String(name).split(/(\s+)/);
+  return parts.map((w,i)=>/^\s*$/.test(w)?w:(w==='ال'&&i<parts.length-1?'آل':yaWord(hzWord(w,m)))).join('');
+}
+function hzSet(k,v){S.hamza={...(S.hamza||{}),[k]:v};save();renderRep();}
+/* خط الملصقات يرسم الياء الأخيرة بلا نقطتين: تُرسم تحتها. الألف المقصورة (ى) تبقى بلا نقط، وإن غاب الخط فالخط البديل منقوط أصلاً */
+const yaDots=h=>h.replace(/[^\s]*ي(?=\s|$)/g,'<span class="yy">$&</span>');
+if(document.fonts)Promise.all(['eKalemDuz','eKalemLocal'].map(f=>document.fonts.load('16px '+f,'ي').then(a=>a.length,()=>0))).then(n=>{if(n.some(Boolean))document.documentElement.classList.add('yfont');});
 const REPORTS=[['cls','كشف مناداة: توزيع الطلاب على اللجان حسب الفصل'],['cm','مناداة حسب اللجنة: كشف توزيع الطلاب على اللجان حسب اللجنة'],['grade','مناداة حسب الصف: كشف توزيع الطلاب على اللجان حسب الصف'],['rcm','كشف استلام ورقة الإجابة باللجنة (جميع الصفوف)'],['rgr','مناداة حسب الصف + كشف استلام ورقة الإجابة (بالصف)'],['sum','ملخص توزيع لجان الاختبار'],['kro','كروكي توزيع الطلاب داخل اللجان (A4)'],['ban','ملصقات الأبواب (A4 أفقي)'],['env','ملصقات الأظرف (أعداد أوراق الطلاب) — A5 أفقي'],['lbl','ملصقات الطلاب (3 × 7)']];
 /* يُحمَّل الخط مسبقاً حتى لا تُطبع الأسماء بخط بديل في أول مرة */
 if(document.fonts)document.fonts.load("15pt eKalemDuz",'اسم');
@@ -8609,7 +8660,7 @@ function repHtml(){
   if(REP.type==='lbl'){
     /* 21 ملصقاً في الورقة، وكل لجنة تبدأ بورقة مستقلة لأن لها أوراقها الخاصة */
     const sheets=[];
-    const label=x=>`<div class="lb ${gTone(x.grade)}"><div class="ln1">${esc(x.name||'—')}</div><div class="lseat">رقم الجلوس<b>${esc(x.seat)}</b></div><div class="lt"><span>اللجنة : ${esc(x.cm)}</span><span>المقر : ${esc(x.room)}</span><span>${esc(gName(x.grade))}</span><span>الفصل : ${esc(x.cls)}</span></div></div>`;
+    const label=x=>`<div class="lb ${gTone(x.grade)}"><div class="ln1">${yaDots(esc(hzName(x.name||'—')))}</div><div class="lseat">رقم الجلوس<b>${esc(x.seat)}</b></div><div class="lt"><span>اللجنة : ${esc(x.cm)}</span><span>المقر : ${esc(x.room)}</span><span>${esc(gName(x.grade))}</span><span>الفصل : ${esc(x.cls)}</span></div></div>`;
     for(const g of repGroups(l,x=>x.cm).sort(byCm)){const L=repSort(g);for(let i=0;i<L.length;i+=21)sheets.push(`<div class="rp lbl${REP.size==='63'?' s63':''}">${L.slice(i,i+21).map(label).join('')}</div>`);}
     return sheets.join('');
   }
@@ -8629,7 +8680,7 @@ function renderRep(){
   opt('rpCm','cm',r.cm.map(c=>[String(c.no),c.no+(c.roomName?' — '+c.roomName:'')]),'كل اللجان');
   v('rpOrder').value=REP.order;
   renderExams(all);
-  v('rpLblBox').style.display=REP.type==='lbl'?'':'none';v('rpSize').value=REP.size;
+  v('rpLblBox').style.display=REP.type==='lbl'?'':'none';v('rpSize').value=REP.size;v('rpHz').checked=!(S.hamza&&S.hamza.off);v('rpHzx').value=(S.hamza||{}).extra||'';
   v('repList').innerHTML=REPORTS.map(([k,n])=>`<label><input type="radio" name="rpType" value="${k}"${REP.type===k?' checked':''} onchange="repSet('type',this.value)">${n}</label>`).join('');
   v('repPrint').innerHTML=repHtml();
 }
