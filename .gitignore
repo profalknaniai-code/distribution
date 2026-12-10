@@ -8,3 +8,8 @@
 !noor-extension/manifest.json
 !noor-extension/popup.html
 !noor-extension/popup.js
+
+!ui-extra.js
+!fonts/
+!fonts/*.woff2
+!fonts/LICENSE-*.txt
